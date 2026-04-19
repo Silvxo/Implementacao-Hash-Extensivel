@@ -18,5 +18,12 @@ public class Main {
             extensibleHashTable.insert(value);
         }
         extensibleHashTable.printDirectories();
+
+        System.out.println(extensibleHashTable.search("Bergamota"));
+        System.out.println(extensibleHashTable.search("Batata"));
+
+        extensibleHashTable.delete("Bergamota");
+        System.out.println(extensibleHashTable.search("Bergamota"));
+
     }
 }

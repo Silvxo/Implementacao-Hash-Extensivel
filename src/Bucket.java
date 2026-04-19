@@ -49,6 +49,21 @@ public class Bucket {
         return -1;
     }
 
+    public boolean delete(String key){
+        int index = utils.stringToInt(key) % this.capacity;
+        int startIndex = index;
+        do {
+            if (bucketData[index] != null){
+                if(bucketData[index].getKey().equals(key)) {
+                    bucketData[index] = null;
+                    return true;
+                }
+            }
+            index = (index + 1) % capacity;
+        } while (index != startIndex); 
+        return false;
+    }
+
     public int getLocalDepth(){
         return localDepth;
     }

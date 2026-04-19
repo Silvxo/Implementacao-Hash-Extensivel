@@ -12,10 +12,8 @@ public class HashTable {
         this.bucketCapacity = bucketCapacity;
         this.directory = new ArrayList<>();
         this.utils = new Utils();
-
         for (int i = 0; i < 2; i++) {
             directory.add(new Bucket(bucketCapacity, 1));
-            
         }
     }
 
@@ -37,6 +35,14 @@ public class HashTable {
         String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
         Bucket targetBucket = directory.get(Integer.parseInt(index, 2));
         return targetBucket.search(key);
+    }
+
+    public boolean delete(String key){
+        String binaryKey = utils.stringToBinary(key);
+        String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
+        Bucket targetBucket = directory.get(Integer.parseInt(index, 2));
+        targetBucket.delete(key);
+        return true;
     }
 
     public void splitBucket(Bucket bucketToSplit, Data newData){
