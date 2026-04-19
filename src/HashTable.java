@@ -15,22 +15,81 @@ public class HashTable {
 
         for (int i = 0; i < 2; i++) {
             directory.add(new Bucket(bucketCapacity, 1));
+            
         }
     }
 
     public boolean insert(Data data){
         String binaryKey = data.getBinaryKey();
-        String index = binaryKey.substring(binaryKey.length() - 1, binaryKey.length() - (globalDepth - 1));
+        String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
         System.out.println(index);
-        Bucket targetBucket = directory.get(Integer.parseInt(index));
-        targetBucket.insert(data);
+        Bucket targetBucket = directory.get(Integer.parseInt(index, 2));
+        if(targetBucket.insert(data)){
+            return true;
+        }
+        if(targetBucket.getLocalDepth() == globalDepth) increaseGlobalDepth();
+        splitBucket(targetBucket, data);
         return true;
     }
 
     public int search(String key){
         String binaryKey = utils.stringToBinary(key);
-        String index = binaryKey.substring(binaryKey.length() - 1, binaryKey.length() - (globalDepth - 1));
-        Bucket targetBucket = directory.get(Integer.parseInt(index));
+        String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
+        Bucket targetBucket = directory.get(Integer.parseInt(index, 2));
         return targetBucket.search(key);
+    }
+
+    public void splitBucket(Bucket bucketToSplit, Data newData){
+        Data[] stored_data = new Data[this.bucketCapacity+1];
+        for(int i = 0; i < bucketCapacity; i++){
+            stored_data[i] = bucketToSplit.getData(i);
+        }
+        stored_data[bucketCapacity] = newData;
+        for(int i = 0; i < bucketCapacity + 1; i++){
+            String binaryKey = stored_data[i].getBinaryKey();
+            String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
+            registerNewBucket(index);
+        }
+        for(int i = 0; i < bucketCapacity + 1; i++){
+            insert(stored_data[i]);
+        }
+    }
+
+    public void registerNewBucket(String directoryIndex){
+        directory.set(Integer.parseInt(directoryIndex, 2), new Bucket(bucketCapacity, globalDepth));
+    }
+
+    public void increaseGlobalDepth(){
+        globalDepth++;
+        ArrayList<Bucket> newDirectory = new ArrayList<Bucket>();
+        for(int i = 0; i < Math.pow(2, globalDepth); i++){
+            //Utiliza o index antigo para apontar os diretórios para os buckets ainda não splitados
+            String fullIndex = String.format("%" + globalDepth + "s", Integer.toBinaryString(i)).replace(' ', '0');
+            int index = Integer.parseInt(fullIndex.substring(fullIndex.length() - (globalDepth - 1), fullIndex.length()), 2);
+            newDirectory.add(directory.get(index));
+        }
+        directory = newDirectory;
+    }
+
+    public void printDirectories(){
+        System.out.print(" === PRINTING CURRENT TABLE DIRECTORIES ===\n");
+        Bucket tempBucket = new Bucket(0, 0);
+        for(int i = 0; i < Math.pow(2, globalDepth); i++){
+            System.out.print(String.format("directory index: %s\n", Integer.toBinaryString(i)));
+            if(tempBucket == directory.get(i)){
+                System.out.print("- Pointing to same bucket as above\n");
+                continue;
+            }
+            tempBucket = directory.get(i);
+            for(int j = 0; j < bucketCapacity; j++){
+                Data data = tempBucket.getData(j);
+                if(data == null){
+                    System.out.print("- null\n");
+                    continue;
+                }
+                System.out.print(String.format("- Key: %s | Value: %d\n", data.getKey(), data.getValue()));
+            }
+        }
+        System.out.print(" ==========================================\n");
     }
 }
