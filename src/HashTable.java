@@ -54,7 +54,6 @@ public class HashTable {
         } else {
             directoryIndex = String.format("%c%s", '1', directoryIndex.substring(1, directoryIndex.length()));
         }
-        //reassign directory to new bucket
         Bucket bucket = directory.get(Integer.parseInt(directoryIndex, 2));
         int previousLocalDepth = bucket.getLocalDepth();
         bucket.setLocalDepth(previousLocalDepth - 1);
