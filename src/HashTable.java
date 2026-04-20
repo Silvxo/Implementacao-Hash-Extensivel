@@ -1,4 +1,5 @@
 package src;
+import java.nio.BufferUnderflowException;
 import java.util.ArrayList;
 
 public class HashTable {
@@ -112,5 +113,17 @@ public class HashTable {
             }
         }
         System.out.print(" ==========================================\n");
+    }
+
+    public int getGlobalDepth(){
+        return this.globalDepth;
+    }
+
+    public ArrayList<Bucket> getDirectory(){
+        return this.directory;
+    }
+
+    public int getBucketCapacity(){
+        return this.bucketCapacity;
     }
 }
