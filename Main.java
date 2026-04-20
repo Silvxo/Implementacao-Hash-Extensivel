@@ -8,10 +8,16 @@ public class Main {
                             new Data("Feijao", 2),
                             new Data("Batata", 1),
                             new Data("Bergamota", 23),
-                            new Data("Bergamotaw", 24),
-                            new Data("Feijaoz", 10),
-                            new Data("Feijaoza", 10),
-                            new Data("Feijaozo", 10)    
+                            new Data("Bergamotawi", 24),
+                            new Data("Bergamotawo", 24),
+                            new Data("Bergamotawd", 24),
+                            new Data("Bergamotawf", 24),
+                            new Data("Bergamotaws", 24),
+                            new Data("Bergamotaw2", 24),
+                            new Data("Bergamotawq", 24),
+                            // new Data("Feijaoz", 10),
+                            // new Data("Feijaoza", 10),
+                            // new Data("Feijaozo", 10)    
                         };
         HashTable extensibleHashTable = new HashTable(2);
         for(Data value : input_values){
@@ -19,11 +25,17 @@ public class Main {
         }
         extensibleHashTable.printDirectories();
 
-        System.out.println(extensibleHashTable.search("Bergamota"));
-        System.out.println(extensibleHashTable.search("Batata"));
-
+        extensibleHashTable.delete("aaa");
+        extensibleHashTable.delete("Feijao");
+        extensibleHashTable.delete("Bergamotaw");
+        extensibleHashTable.delete("aaa");
         extensibleHashTable.delete("Bergamota");
-        System.out.println(extensibleHashTable.search("Bergamota"));
+        extensibleHashTable.delete("Batata");
+        
+
+
+        extensibleHashTable.printDirectories();
+
 
     }
 }

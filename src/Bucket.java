@@ -78,4 +78,16 @@ public class Bucket {
         }
         return bucketData[index];
     }
+
+    public boolean isEmpty(){
+        int index = 0;
+        int startIndex = index;
+        do {
+            if (bucketData[index] != null){
+                return false;
+            }
+            index = (index + 1) % capacity;
+        } while (index != startIndex); 
+        return true;
+    }
 }

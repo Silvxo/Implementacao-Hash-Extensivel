@@ -42,7 +42,22 @@ public class HashTable {
         String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
         Bucket targetBucket = directory.get(Integer.parseInt(index, 2));
         targetBucket.delete(key);
+        if(targetBucket.isEmpty()){
+            fuseBuckets(index);
+        }
         return true;
+    }
+
+    public void fuseBuckets(String directoryIndex){
+        String previousIndex = directoryIndex;
+        if(directoryIndex.charAt(0) == '1'){
+            directoryIndex = String.format("%c%s", '0', directoryIndex.substring(1, directoryIndex.length()));
+        } else {
+            directoryIndex = String.format("%c%s", '1', directoryIndex.substring(1, directoryIndex.length()));
+        }
+        //reassign directory to new bucket
+        Bucket bucket = directory.get(Integer.parseInt(directoryIndex, 2));
+        directory.set(Integer.parseInt(previousIndex, 2), bucket);
     }
 
     public void splitBucket(Bucket bucketToSplit, Data newData){
