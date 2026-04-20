@@ -1,0 +1,15 @@
+digraph G {
+  graph [ranksep=2.0, splines=line, nodesep=0.5];
+  node [shape=record, fontname="Arial"];
+  rankdir=LR;
+
+  label="Global Depth: 1";
+  labelloc="t";
+
+  directory [label="<f0> 0 | <f1> 1"];
+
+  bucket_617901222 [label="LD: 1| 0 -\> 1| 4 -\> 1| 2 -\> 1"];
+  directory:f0 -> bucket_617901222;
+  bucket_1159190947 [label="LD: 1| 3 -\> 1| 1 -\> 1|  "];
+  directory:f1 -> bucket_1159190947;
+}

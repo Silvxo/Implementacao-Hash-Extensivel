@@ -1,0 +1,11 @@
+insert 0 1
+insert 1 1
+insert 2 1
+insert 3 1
+insert 4 1
+remove 0
+remove 1
+remove 2
+remove 3
+search 3
+search 4

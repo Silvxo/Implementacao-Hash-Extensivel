@@ -1,5 +1,4 @@
 package src;
-import java.nio.BufferUnderflowException;
 import java.util.ArrayList;
 
 public class HashTable {
@@ -21,7 +20,6 @@ public class HashTable {
     public boolean insert(Data data){
         String binaryKey = data.getBinaryKey();
         String index = binaryKey.substring(binaryKey.length() - globalDepth, binaryKey.length());
-        System.out.println(index);
         Bucket targetBucket = directory.get(Integer.parseInt(index, 2));
         if(targetBucket.insert(data)){
             return true;
@@ -58,6 +56,9 @@ public class HashTable {
         }
         //reassign directory to new bucket
         Bucket bucket = directory.get(Integer.parseInt(directoryIndex, 2));
+        int previousLocalDepth = bucket.getLocalDepth();
+        bucket.setLocalDepth(previousLocalDepth - 1);
+        System.out.println(String.format("PREVIOU LOCAL DEPTH: %d | NEW LOCAL DEPTH: $d", previousLocalDepth, bucket.getLocalDepth()));
         directory.set(Integer.parseInt(previousIndex, 2), bucket);
     }
 

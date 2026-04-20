@@ -1,0 +1,6 @@
+insert macarrao 1
+insert queijo 1
+insert banana 1
+insert agriao 3
+remove agriao
+insert agriao 3
